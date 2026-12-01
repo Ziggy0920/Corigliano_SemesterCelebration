@@ -1,0 +1,10 @@
+Jonas Corigliano, Java, Fall 2026
+
+12/1/2026
+Over the next week I will do all the setup for the GUI and make tests to make sure it is all working properly and
+as I will need later.
+I will also work on deciding if I want to format the text file using a JSON library or if I will make my own
+format style. Then I will make methods to implement which of those I choose.
+I am leaning towards JSON because it seems like less work for me and I've been interested in using it in my
+coding lately. I've yet to use it in my personal Python projects, although my last finished project (my own
+cellular automaton that I'm incredibly proud of) would have desperately been improved if I used it.
