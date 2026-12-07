@@ -12,6 +12,21 @@
 
 package driver;
 
-public class GameDeciderDriver{
+import model.GameDecider;
+import view.GameDeciderView;
+import controller.GameDeciderController;
 
+import javax.swing.SwingUtilities;
+
+public class GameDeciderDriver{
+    static void main(String[] args) {
+        SwingUtilities.invokeLater(new Runnable(){
+            @Override
+            public void run(){
+                GameDecider model = new GameDecider();
+                GameDeciderView view = new GameDeciderView();
+                new GameDeciderController(model, view);
+            }
+        });
+    }
 }
