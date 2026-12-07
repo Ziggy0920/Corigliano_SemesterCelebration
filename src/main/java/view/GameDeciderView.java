@@ -59,4 +59,9 @@ public class GameDeciderView extends JFrame{
         setSize(300, 200);
         setVisible(true);
     }
+
+    //TODO:
+    //  - Add getters for controller to read textbox inputs
+    //  - Add setters to get the right data on screen (Suggestions and item list)
+    //  - Add listeners to buttons (after adding them in the controller first)
 }

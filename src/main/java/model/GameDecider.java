@@ -2,6 +2,56 @@
 
 package model;
 
+import java.util.ArrayList;
+import java.io.IOException;
+//FIXME: find imports for reading/writing to text files
+
 public class GameDecider {
     //FIXME: find out what needs to be in here, find how to make Game and Category classes, probably use this for text file editing
+    ArrayList<Game> games = new ArrayList<Game>();
+    ArrayList<Category> categories = new ArrayList<Category>();
+
+    public void readItemData() throws IOException {
+        //FIXME: use this to read the data from itemData.txt
+    }
+
+    public void writeItemData() throws IOException{ //TODO: find if this exception is right
+        //FIXME: use this to write the formatted data to itemData.txt using JSON
+    }
+
+    public void addGame(String title) throws IllegalArgumentException{ // throws exception if parameter is null or empty
+        //FIXME: add Game with title to arraylist games
+    }
+
+    public void addCategory(String name) throws IllegalArgumentException{ // throws exception if parameter is null or empty
+        //FIXME: add Category with name to arraylist categories
+    }
+
+    public void removeGame(String title) throws IllegalArgumentException{ // throws exception if parameter is null or empty
+        //FIXME: remove Game with title from games if it exists
+    }
+
+    public void removeCategory(String name) throws IllegalArgumentException{ // throws exception if parameter is null or empty
+        //FIXME: remove Category with name from categories if it exists
+    }
+
+    public void addCategoryToGame(String title, String name) throws IllegalArgumentException{ // throws exception if either parameter is null or empty
+        //FIXME: add Category with name to arraylist in Game with title
+    }
+
+    public void removeCategoryFromGame(String title, String name) throws IllegalArgumentException{ // throws exception if either parameter is null or empty
+        //FIXME: remove Category with name from arraylist in Game with title
+    }
+
+    public void togglePriority(String title, String name){ // does not throw an exception, if a parameter is empty, it will ignore it, an exception will only occur if a parameter is null
+        //FIXME: toggle priorities in Game with title and Category with name, as the function comment states
+    }
+
+    public ArrayList<String> getItems(){
+        ArrayList<String> items = new ArrayList<String>();
+        //FIXME: add each toString of each Game and Category to one item in items
+        //  If none are able to be added, add one line that says something about how there are no items
+        //  Sort them all alphabetically before returning
+        return items;
+    }
 }
