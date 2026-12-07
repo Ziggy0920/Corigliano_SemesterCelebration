@@ -7,3 +7,12 @@ I am leaning towards JSON because it seems like less work for me and I've been i
 
 12/7/2026
 I have one week to finish this project. I will start on creating the initializations for the view, controller, view, and model classes in the driver. For GUI and file I/O components, I'll be looking at various lessons and units on Canvas.
+
+Init setups completed. Current schedule for project completion is as follows:
+  - GUI
+    - Tuesday: Create all proper JButton listeners in controller and view, along with getters for JTextFields and setters for JLabels
+    - Wednesday: Create functions for changing screens
+  - Functionality
+    - Thursday: Fill method studs in GameDecider model
+    - Friday: Thursday plan cont. and linking events to methods in view and models
+  - Submission: Project will hopefully be ready to be submitted by Friday, video will either be Friday or (more likely) Monday.
