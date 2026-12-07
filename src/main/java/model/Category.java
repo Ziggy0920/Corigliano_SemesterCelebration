@@ -1,3 +1,5 @@
+// Jonas Corigliano
+
 package model;
 
 public class Category {
