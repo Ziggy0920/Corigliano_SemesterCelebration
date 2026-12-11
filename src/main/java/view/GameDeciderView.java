@@ -83,6 +83,42 @@ public class GameDeciderView extends JFrame{
     public void goToEditor(){
         getContentPane().removeAll();
         getContentPane().add(new JPanel());
+        setVisible(false);
+        add(gameLabel);
+        add(gameTextbox);
+        add(categoryLabel);
+        add(categoryTextbox);
+        add(returnToMenuButton);
+        add(seeListButton);
+        add(addGameButton);
+        add(removeGameButton);
+        add(addCategoryButton);
+        add(removeCategoryButton);
+        add(addCategoryToGameButton);
+        add(removeCategoryFromGameButton);
+        add(togglePriorityButton);
+        add(errorMessageText);
+        setSize(500, 300);
+        setVisible(true);
+    }
+    public void goToSeeList(){
+        getContentPane().removeAll();
+        getContentPane().add(new JPanel());
+        setVisible(false);
+        add(itemListText);
+        add(returnToEditorButton);
+        setSize(500, 800);
+        setVisible(true);
+    }
+    public void goToDecide(){
+        getContentPane().removeAll();
+        getContentPane().add(new JPanel());
+        setVisible(false);
+        add(suggestionText);
+        add(yesButton);
+        add(noButton);
+        setSize(800, 150);
+        setVisible(true);
     }
 
     // JButton listeners
