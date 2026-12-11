@@ -35,6 +35,21 @@ public class GameDeciderController {
         ReturnToEditorListener returnToEditorListener = new ReturnToEditorListener(model, view);
         YesListener yesListener = new YesListener(model, view);
         NoListener noListener = new NoListener(model, view);
+
+        view.addEditListListener(editListListener);
+        view.addDecideListener(decideListener);
+        view.addReturnToMenuListener(returnToMenuListener);
+        view.addSeeListListener(seeListListener);
+        view.addAddGameListener(addGameListener);
+        view.addRemoveGameListener(removeGameListener);
+        view.addAddCategoryListener(addCategoryListener);
+        view.addRemoveCategoryListener(removeCategoryListener);
+        view.addAddCategoryToGameListener(addCategoryToGameListener);
+        view.addRemoveCategoryFromGameListener(removeCategoryFromGameListener);
+        view.addTogglePriorityListener(togglePriorityListener);
+        view.addReturnToEditorListener(returnToEditorListener);
+        view.addYesListener(yesListener);
+        view.addNoListener(noListener);
     }
 
     // inner listener classes
