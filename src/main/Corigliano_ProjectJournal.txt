@@ -16,3 +16,6 @@ Init setups completed. Current schedule for project completion is as follows:
     - Thursday: Fill method studs in GameDecider model
     - Friday: Thursday plan cont. and linking events to methods in view and models
   - Submission: Project will hopefully be ready to be submitted by Friday, video will either be Friday or (more likely) Monday.
+
+  12/11/2026
+  I got caught up in other things so I could not do my original plan. I will likely have to submit this on Monday.

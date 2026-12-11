@@ -7,6 +7,7 @@ import javax.swing.JTextField;
 import javax.swing.JLabel;
 import javax.swing.JButton;
 import java.awt.FlowLayout;
+import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 public class GameDeciderView extends JFrame{
@@ -34,11 +35,10 @@ public class GameDeciderView extends JFrame{
     private JButton togglePriorityButton = new JButton("Toggle Game/Category priority");
     private JLabel errorMessageText = new JLabel(); // will be set to an error message when an invalid input is given
     // "See List" GUI
-    private JLabel itemListText = new JLabel(); // will be set with a function when needed
+    private JLabel itemListText = new JLabel(); // will be set to the list of items
     private JButton returnToEditorButton = new JButton("Return to Editor");
     // Decider GUI
-    private JLabel suggestionText = new JLabel(); // will be set when needed
-    private JLabel suggestedItemText = new JLabel(); // will be set when needed
+    private JLabel suggestionText = new JLabel(); // will be set to Category suggestions
     private JButton yesButton = new JButton("Yes");
     private JButton noButton = new JButton("No");
 
@@ -60,8 +60,69 @@ public class GameDeciderView extends JFrame{
         setVisible(true);
     }
 
-    //TODO:
-    //  - Add getters for controller to read textbox inputs
-    //  - Add setters to get the right data on screen (Suggestions and item list)
-    //  - Add listeners to buttons (after adding them in the controller first)
+    // JTextField input getters for controller
+    public String getGameTextboxInput() {return gameTextbox.getText();}
+    public String getCategoryTextboxInput() {return categoryTextbox.getText();}
+
+    // setters for controller to change JLabels
+    public void returnError(String error){
+        errorMessageText.setText("/!\\ ERROR: " + error + " /!\\");
+    }
+    public void returnItemList(String htmlpList){
+        itemListText.setText(htmlpList);
+    }
+    public void returnCategorySuggestion(String suggestion){
+        suggestionText.setText("Are you in the mood to play a " + suggestion + " game?");
+    }
+    public void returnGameSuggestion(String suggestion){
+        suggestionText.setText("Do you want to play " + suggestion + "?");
+    }
+
+    // JButton listeners
+    // menu
+    public void addEditListButton(ActionListener listener){
+        editListButton.addActionListener(listener);
+    }
+    public void addDecideButton(ActionListener listener){
+        decideButton.addActionListener(listener);
+    }
+    // editor
+    public void addReturnToMenuButton(ActionListener listener){
+        returnToMenuButton.addActionListener(listener);
+    }
+    public void addSeeListButton(ActionListener listener){
+        seeListButton.addActionListener(listener);
+    }
+    public void addAddGameButton(ActionListener listener){
+        addGameButton.addActionListener(listener);
+    }
+    public void addRemoveGameButton(ActionListener listener){
+        removeGameButton.addActionListener(listener);
+    }
+    public void addAddCategoryButton(ActionListener listener){
+        addCategoryButton.addActionListener(listener);
+    }
+    public void addRemoveCategoryButton(ActionListener listener){
+        removeCategoryButton.addActionListener(listener);
+    }
+    public void addAddCategoryToGameButton(ActionListener listener){
+        addCategoryToGameButton.addActionListener(listener);
+    }
+    public void addRemoveCategoryFromGameButton(ActionListener listener){
+        removeCategoryFromGameButton.addActionListener(listener);
+    }
+    public void addTogglePriorityButton(ActionListener listener){
+        togglePriorityButton.addActionListener(listener);
+    }
+    // see list
+    public void addReturnToEditorButton(ActionListener listener){
+        returnToEditorButton.addActionListener(listener);
+    }
+    // decider
+    public void addYesButton(ActionListener listener){
+        yesButton.addActionListener(listener);
+    }
+    public void addNoButton(ActionListener listener){
+        noButton.addActionListener(listener);
+    }
 }
