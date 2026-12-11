@@ -2,10 +2,7 @@
 
 package view;
 
-import javax.swing.JFrame;
-import javax.swing.JTextField;
-import javax.swing.JLabel;
-import javax.swing.JButton;
+import javax.swing.*;
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -49,15 +46,7 @@ public class GameDeciderView extends JFrame{
         setLayout(new FlowLayout());
 
         // Add menu GUI (starting screen)
-        add(menuLabel0);
-        add(menuLabel1);
-        add(menuLabel2);
-        add(menuLabel3);
-        add(editListButton);
-        add(decideButton);
-
-        setSize(300, 200);
-        setVisible(true);
+        goToMenu();
     }
 
     // JTextField input getters for controller
@@ -76,6 +65,24 @@ public class GameDeciderView extends JFrame{
     }
     public void returnGameSuggestion(String suggestion){
         suggestionText.setText("Do you want to play " + suggestion + "?");
+    }
+    // screen changing
+    public void goToMenu(){
+        getContentPane().removeAll();
+        getContentPane().add(new JPanel());
+        setVisible(false);
+        add(menuLabel0);
+        add(menuLabel1);
+        add(menuLabel2);
+        add(menuLabel3);
+        add(editListButton);
+        add(decideButton);
+        setSize(300, 200);
+        setVisible(true);
+    }
+    public void goToEditor(){
+        getContentPane().removeAll();
+        getContentPane().add(new JPanel());
     }
 
     // JButton listeners
