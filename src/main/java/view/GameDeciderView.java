@@ -80,49 +80,49 @@ public class GameDeciderView extends JFrame{
 
     // JButton listeners
     // menu
-    public void addEditListButton(ActionListener listener){
+    public void addEditListListener(ActionListener listener){
         editListButton.addActionListener(listener);
     }
-    public void addDecideButton(ActionListener listener){
+    public void addDecideListener(ActionListener listener){
         decideButton.addActionListener(listener);
     }
     // editor
-    public void addReturnToMenuButton(ActionListener listener){
+    public void addReturnToMenuListener(ActionListener listener){
         returnToMenuButton.addActionListener(listener);
     }
-    public void addSeeListButton(ActionListener listener){
+    public void addSeeListListener(ActionListener listener){
         seeListButton.addActionListener(listener);
     }
-    public void addAddGameButton(ActionListener listener){
+    public void addAddGameListener(ActionListener listener){
         addGameButton.addActionListener(listener);
     }
-    public void addRemoveGameButton(ActionListener listener){
+    public void addRemoveGameListener(ActionListener listener){
         removeGameButton.addActionListener(listener);
     }
-    public void addAddCategoryButton(ActionListener listener){
+    public void addAddCategoryListener(ActionListener listener){
         addCategoryButton.addActionListener(listener);
     }
-    public void addRemoveCategoryButton(ActionListener listener){
+    public void addRemoveCategoryListener(ActionListener listener){
         removeCategoryButton.addActionListener(listener);
     }
-    public void addAddCategoryToGameButton(ActionListener listener){
+    public void addAddCategoryToGameListener(ActionListener listener){
         addCategoryToGameButton.addActionListener(listener);
     }
-    public void addRemoveCategoryFromGameButton(ActionListener listener){
+    public void addRemoveCategoryFromGameListener(ActionListener listener){
         removeCategoryFromGameButton.addActionListener(listener);
     }
-    public void addTogglePriorityButton(ActionListener listener){
+    public void addTogglePriorityListener(ActionListener listener){
         togglePriorityButton.addActionListener(listener);
     }
     // see list
-    public void addReturnToEditorButton(ActionListener listener){
+    public void addReturnToEditorListener(ActionListener listener){
         returnToEditorButton.addActionListener(listener);
     }
     // decider
-    public void addYesButton(ActionListener listener){
+    public void addYesListener(ActionListener listener){
         yesButton.addActionListener(listener);
     }
-    public void addNoButton(ActionListener listener){
+    public void addNoListener(ActionListener listener){
         noButton.addActionListener(listener);
     }
 }

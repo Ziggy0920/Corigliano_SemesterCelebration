@@ -21,11 +21,23 @@ public class GameDeciderController {
 
     // helper methods
     private void initListeners(){
-        // FIXME: add all needed listeners here
+        EditListListener editListListener = new EditListListener(model, view);
+        DecideListener decideListener = new DecideListener(model, view);
+        ReturnToMenuListener returnToMenuListener = new ReturnToMenuListener(model, view);
+        SeeListListener seeListListener = new SeeListListener(model, view);
+        AddGameListener addGameListener = new AddGameListener(model, view);
+        RemoveGameListener removeGameListener = new RemoveGameListener(model, view);
+        AddCategoryListener addCategoryListener = new AddCategoryListener(model, view);
+        RemoveCategoryListener removeCategoryListener = new RemoveCategoryListener(model, view);
+        AddCategoryToGameListener addCategoryToGameListener = new AddCategoryToGameListener(model, view);
+        RemoveCategoryFromGameListener removeCategoryFromGameListener = new RemoveCategoryFromGameListener(model, view);
+        TogglePriorityListener togglePriorityListener = new TogglePriorityListener(model, view);
+        ReturnToEditorListener returnToEditorListener = new ReturnToEditorListener(model, view);
+        YesListener yesListener = new YesListener(model, view);
+        NoListener noListener = new NoListener(model, view);
     }
 
     // inner listener classes
-    // FIXME: add all classes for all listeners
     public class EditListListener implements ActionListener{
         private GameDecider model;
         private GameDeciderView view;
