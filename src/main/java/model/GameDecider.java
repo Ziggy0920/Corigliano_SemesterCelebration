@@ -45,7 +45,12 @@ public class GameDecider {
     }
 
     public void addGame(String title) throws IllegalArgumentException{ // throws exception if parameter is null or empty
-        //FIXME: add Game with title to arraylist games
+        for(Game g : games){
+            if(g.getGameTitle().equalsIgnoreCase(title)){ // if the game already exists in the itemData
+                throw new IllegalArgumentException("Game " + title + "already exists");
+            }
+            games.add(new Game(title));
+        }
     }
 
     public void addCategory(String name) throws IllegalArgumentException{ // throws exception if parameter is null or empty

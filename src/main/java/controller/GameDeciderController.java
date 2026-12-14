@@ -139,7 +139,13 @@ public class GameDeciderController {
 
         @Override
         public void actionPerformed(ActionEvent e){
-            model.addGame(view.getGameTextboxInput());
+            try{
+                model.addGame(view.getGameTextboxInput());
+            } catch(IllegalArgumentException ex){
+                System.out.println(ex.getMessage());
+                view.goToError("Could not add game to itemData: " + ex.getMessage());
+            }
+
         }
     }
     public class RemoveGameListener implements ActionListener{
@@ -153,7 +159,12 @@ public class GameDeciderController {
 
         @Override
         public void actionPerformed(ActionEvent e){
-            model.removeGame(view.getGameTextboxInput());
+            try {
+                model.removeGame(view.getGameTextboxInput());
+            } catch(IllegalArgumentException ex){
+                System.out.println(ex.getMessage());
+                view.goToError("Could not remove game from itemData: " + ex.getMessage());
+            }
         }
     }
     public class AddCategoryListener implements ActionListener{
@@ -167,7 +178,12 @@ public class GameDeciderController {
 
         @Override
         public void actionPerformed(ActionEvent e){
-            model.addCategory(view.getCategoryTextboxInput());
+            try {
+                model.addCategory(view.getCategoryTextboxInput());
+            } catch(IllegalArgumentException ex){
+                System.out.println(ex.getMessage());
+                view.goToError("Could not add category to itemData: " + ex.getMessage());
+            }
         }
     }
     public class RemoveCategoryListener implements ActionListener{
@@ -181,7 +197,12 @@ public class GameDeciderController {
 
         @Override
         public void actionPerformed(ActionEvent e){
-            model.removeCategory(view.getCategoryTextboxInput());
+            try {
+                model.removeCategory(view.getCategoryTextboxInput());
+            } catch(IllegalArgumentException ex){
+                System.out.println(ex.getMessage());
+                view.goToError("Could not remove category from itemData: " + ex.getMessage());
+            }
         }
     }
     public class AddCategoryToGameListener implements ActionListener{
@@ -195,7 +216,12 @@ public class GameDeciderController {
 
         @Override
         public void actionPerformed(ActionEvent e){
-            model.addCategoryToGame(view.getGameTextboxInput(), view.getCategoryTextboxInput());
+            try {
+                model.addCategoryToGame(view.getGameTextboxInput(), view.getCategoryTextboxInput());
+            } catch(IllegalArgumentException ex){
+                System.out.println(ex.getMessage());
+                view.goToError("Could not add category to game: " + ex.getMessage());
+            }
         }
     }
     public class RemoveCategoryFromGameListener implements ActionListener{
@@ -209,7 +235,12 @@ public class GameDeciderController {
 
         @Override
         public void actionPerformed(ActionEvent e){
-            model.removeCategoryFromGame(view.getGameTextboxInput(), view.getCategoryTextboxInput());
+            try {
+                model.removeCategoryFromGame(view.getGameTextboxInput(), view.getCategoryTextboxInput());
+            } catch(IllegalArgumentException ex){
+                System.out.println(ex.getMessage());
+                view.goToError("Could not remove category from game: " + ex.getMessage());
+            }
         }
     }
     public class TogglePriorityListener implements ActionListener{
