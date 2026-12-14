@@ -47,6 +47,9 @@ public class GameDeciderView extends JFrame{
 
         // Add menu GUI (starting screen)
         goToMenu();
+        // goToEditor();
+        // goToSeeList();
+        // goToDecide;
     }
 
     // JTextField input getters for controller

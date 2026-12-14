@@ -6,6 +6,7 @@ import model.GameDecider;
 import view.GameDeciderView;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.IOException;
 
 public class GameDeciderController {
     // fields
@@ -63,8 +64,14 @@ public class GameDeciderController {
         }
 
         @Override
-        public void actionPerformed(ActionEvent e){
-            // FIXME: make this change the view to the edit list screen
+        public void actionPerformed(ActionEvent e) {
+            view.goToEditor();
+            try {
+                model.readItemData();
+            } catch(IOException ex){
+                System.out.println(ex.getMessage());
+                view.goToError("Failed to read data from text file: " + ex.getMessage());
+            }
         }
     }
     public class DecideListener implements ActionListener{
@@ -78,7 +85,7 @@ public class GameDeciderController {
 
         @Override
         public void actionPerformed(ActionEvent e){
-            // FIXME: make this change the view to the edit list screen
+            view.goToDecide();
         }
     }
     public class ReturnToMenuListener implements ActionListener{
@@ -92,7 +99,13 @@ public class GameDeciderController {
 
         @Override
         public void actionPerformed(ActionEvent e){
-            // FIXME: make this change the view to the edit list screen
+            try {
+                model.writeItemData();
+            } catch(IOException ex){
+                System.out.println(ex.getMessage());
+                view.goToError("Error writing formatted data to text file: " + ex.getMessage());
+            }
+            view.goToMenu();
         }
     }
     public class SeeListListener implements ActionListener{
@@ -106,7 +119,13 @@ public class GameDeciderController {
 
         @Override
         public void actionPerformed(ActionEvent e){
-            // FIXME: make this change the view to the edit list screen
+            try {
+                model.writeItemData();
+            } catch(IOException ex){
+                System.out.println(ex.getMessage());
+                view.goToError("Error writing formatted data to text file: " + ex.getMessage());
+            }
+            view.goToSeeList();
         }
     }
     public class AddGameListener implements ActionListener{
@@ -120,7 +139,7 @@ public class GameDeciderController {
 
         @Override
         public void actionPerformed(ActionEvent e){
-            // FIXME: make this change the view to the edit list screen
+            model.addGame(view.getGameTextboxInput());
         }
     }
     public class RemoveGameListener implements ActionListener{
@@ -134,7 +153,7 @@ public class GameDeciderController {
 
         @Override
         public void actionPerformed(ActionEvent e){
-            // FIXME: make this change the view to the edit list screen
+            model.removeGame(view.getGameTextboxInput());
         }
     }
     public class AddCategoryListener implements ActionListener{
@@ -148,7 +167,7 @@ public class GameDeciderController {
 
         @Override
         public void actionPerformed(ActionEvent e){
-            // FIXME: make this change the view to the edit list screen
+            model.addCategory(view.getCategoryTextboxInput());
         }
     }
     public class RemoveCategoryListener implements ActionListener{
@@ -162,7 +181,7 @@ public class GameDeciderController {
 
         @Override
         public void actionPerformed(ActionEvent e){
-            // FIXME: make this change the view to the edit list screen
+            model.removeCategory(view.getCategoryTextboxInput());
         }
     }
     public class AddCategoryToGameListener implements ActionListener{
@@ -176,7 +195,7 @@ public class GameDeciderController {
 
         @Override
         public void actionPerformed(ActionEvent e){
-            // FIXME: make this change the view to the edit list screen
+            model.addCategoryToGame(view.getGameTextboxInput(), view.getCategoryTextboxInput());
         }
     }
     public class RemoveCategoryFromGameListener implements ActionListener{
@@ -190,7 +209,7 @@ public class GameDeciderController {
 
         @Override
         public void actionPerformed(ActionEvent e){
-            // FIXME: make this change the view to the edit list screen
+            model.removeCategoryFromGame(view.getGameTextboxInput(), view.getCategoryTextboxInput());
         }
     }
     public class TogglePriorityListener implements ActionListener{
@@ -204,7 +223,7 @@ public class GameDeciderController {
 
         @Override
         public void actionPerformed(ActionEvent e){
-            // FIXME: make this change the view to the edit list screen
+            model.togglePriority(view.getGameTextboxInput(), view.getCategoryTextboxInput());
         }
     }
     public class ReturnToEditorListener implements ActionListener{
@@ -218,7 +237,13 @@ public class GameDeciderController {
 
         @Override
         public void actionPerformed(ActionEvent e){
-            // FIXME: make this change the view to the edit list screen
+            try{
+                model.readItemData();
+            } catch(IOException ex){
+                System.out.println(ex.getMessage());
+                view.goToError("Failed to read data from text file: " + ex.getMessage());
+            }
+            view.goToEditor();
         }
     }
     public class YesListener implements ActionListener{
@@ -232,7 +257,7 @@ public class GameDeciderController {
 
         @Override
         public void actionPerformed(ActionEvent e){
-            // FIXME: make this change the view to the edit list screen
+            model.accept();
         }
     }
     public class NoListener implements ActionListener{
@@ -246,7 +271,7 @@ public class GameDeciderController {
 
         @Override
         public void actionPerformed(ActionEvent e){
-            // FIXME: make this change the view to the edit list screen
+            model.reject();
         }
     }
 }

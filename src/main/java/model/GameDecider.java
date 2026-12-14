@@ -47,6 +47,14 @@ public class GameDecider {
         //FIXME: toggle priorities in Game with title and Category with name, as the function comment states
     }
 
+    public void accept(){
+        //FIXME: make this accept the next thing in the ready list of things to suggest
+    }
+
+    public void reject(){
+        //FIXME: make this reject the next thing in the ready list of things to suggest
+    }
+
     public ArrayList<String> getItems(){
         ArrayList<String> items = new ArrayList<String>();
         //FIXME: add each toString of each Game and Category to one item in items
