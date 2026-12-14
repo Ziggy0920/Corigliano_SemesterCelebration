@@ -10,6 +10,9 @@ import java.io.FileOutputStream;
 public class GameDecider {
     ArrayList<Game> games = new ArrayList<Game>();
     ArrayList<Category> categories = new ArrayList<Category>();
+    ArrayList<String> suggestions = new ArrayList<String>();
+    boolean hasCategorySuggestion;
+    int suggestIdx;
 
     public String readItemData() throws IOException {
         StringBuilder items = new StringBuilder();
@@ -82,6 +85,21 @@ public class GameDecider {
         }
     }
 
+    public boolean hasSuggestion(){
+        if(suggestions.isEmpty()){
+            return false;
+        }
+        return true;
+    }
+
+    public boolean hasCategorySuggestion(){
+        return hasCategorySuggestion;
+    }
+
+    public String suggestNext(){
+        return suggestions.get(suggestIdx);
+    }
+
     public void addGame(String title) throws IllegalArgumentException{ // throws exception if parameter is null or empty
         for(Game g : games){
             if(g.getGameTitle().equalsIgnoreCase(title)){ // if the game already exists in the itemData
@@ -143,7 +161,11 @@ public class GameDecider {
         //FIXME: toggle priorities in Game with title and Category with name, as the function comment states
     }
 
-    public void accept(){
+    public void curateSuggestions(){
+
+    }
+
+    public String accept(){
         //FIXME: make this accept the next thing in the ready list of things to suggest
     }
 
@@ -158,7 +180,9 @@ public class GameDecider {
             if(raw.isEmpty()){
                 items.append("No items currently saved");
             } else{
-                // FIXME: write the formatting here
+                for(Category c : categories){
+                    //TODO continue format here
+                }
             }
         } catch(IOException e){
             System.out.println(e.getMessage());

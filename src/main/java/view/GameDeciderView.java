@@ -58,17 +58,16 @@ public class GameDeciderView extends JFrame{
     public String getCategoryTextboxInput() {return categoryTextbox.getText();}
 
     // setters for controller to change JLabels
-    public void returnError(String error){
-        errorMessageText.setText("/!\\ ERROR: " + error + " /!\\");
-    }
-    public void returnItemList(String htmlpList){
-        itemListText.setText(htmlpList);
-    }
-    public void returnCategorySuggestion(String suggestion){
+    public void giveCategorySuggestion(String suggestion){
         suggestionText.setText("Are you in the mood to play a " + suggestion + " game?");
     }
-    public void returnGameSuggestion(String suggestion){
+    public void giveGameSuggestion(String suggestion){
         suggestionText.setText("Do you want to play " + suggestion + "?");
+    }
+    public void touchGrass(){
+        remove(yesButton);
+        remove(noButton);
+        suggestionText.setText("It appears you are not in the mood to play a game right now. Try touching some grass!");
     }
     // screen changing
     public void goToMenu(){
@@ -124,6 +123,11 @@ public class GameDeciderView extends JFrame{
         add(noButton);
         setSize(800, 150);
         setVisible(true);
+    }
+    public void goToAccept(String title){
+        remove(yesButton);
+        remove(noButton);
+        suggestionText.setText("You have chosen " + title + "!");
     }
     public void goToError(String message){
         getContentPane().removeAll();

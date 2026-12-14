@@ -86,8 +86,19 @@ public class GameDeciderController {
         @Override
         public void actionPerformed(ActionEvent e){
             view.goToDecide();
+            model.curateSuggestions();
+            if(model.hasSuggestion()){
+                if(model.hasCategorySuggestion()){
+                    view.giveCategorySuggestion(model.suggestNext());
+                } else{
+                    view.giveGameSuggestion(model.suggestNext());
+                }
+            } else{
+                view.touchGrass();
+            }
         }
     }
+
     public class ReturnToMenuListener implements ActionListener{
         private GameDecider model;
         private GameDeciderView view;
@@ -288,7 +299,20 @@ public class GameDeciderController {
 
         @Override
         public void actionPerformed(ActionEvent e){
-            model.accept();
+            if(model.hasCategorySuggestion()){
+                model.accept();
+                if(model.hasSuggestion()){
+                    if(model.hasCategorySuggestion()){
+                        view.giveCategorySuggestion(model.suggestNext());
+                    } else{
+                        view.giveGameSuggestion(model.suggestNext());
+                    }
+                } else{
+                    view.touchGrass();
+                }
+            } else{
+                view.goToAccept(model.accept());
+            }
         }
     }
     public class NoListener implements ActionListener{
@@ -303,6 +327,15 @@ public class GameDeciderController {
         @Override
         public void actionPerformed(ActionEvent e){
             model.reject();
+            if(model.hasSuggestion()){
+                if(model.hasCategorySuggestion()){
+                    view.giveCategorySuggestion(model.suggestNext());
+                } else{
+                    view.giveGameSuggestion(model.suggestNext());
+                }
+            } else{
+                view.touchGrass();
+            }
         }
     }
 }
