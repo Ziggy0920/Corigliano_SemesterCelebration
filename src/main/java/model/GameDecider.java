@@ -48,21 +48,49 @@ public class GameDecider {
         for(Game g : games){
             if(g.getGameTitle().equalsIgnoreCase(title)){ // if the game already exists in the itemData
                 throw new IllegalArgumentException("Game " + title + "already exists");
+            } else if(title.isEmpty()){
+                throw new IllegalArgumentException("Game title must have at least 1 character");
             }
             games.add(new Game(title));
         }
     }
 
     public void addCategory(String name) throws IllegalArgumentException{ // throws exception if parameter is null or empty
-        //FIXME: add Category with name to arraylist categories
+        for(Category c : categories){
+            if(c.getCategoryName().equalsIgnoreCase(name)){
+                throw new IllegalArgumentException("Category " + name + " already exists");
+            } else if(name.isEmpty()){
+                throw new IllegalArgumentException("Category name must have at least 1 character");
+            }
+            categories.add(new Category(name));
+        }
     }
 
     public void removeGame(String title) throws IllegalArgumentException{ // throws exception if parameter is null or empty
-        //FIXME: remove Game with title from games if it exists
+        for(int i = 0; i < games.size(); i++){
+            if(games.get(i).getGameTitle().equalsIgnoreCase(title)){
+                games.remove(i);
+                break;
+            } else if(title.isEmpty()){
+                throw new IllegalArgumentException("Game title must have at least 1 character");
+            }
+        }
     }
 
     public void removeCategory(String name) throws IllegalArgumentException{ // throws exception if parameter is null or empty
-        //FIXME: remove Category with name from categories if it exists
+        for(int i = 0; i < categories.size(); i++){
+            if(categories.get(i).getCategoryName().equalsIgnoreCase(name)){
+                categories.remove(i);
+                for(Game g : games){
+                    if(g.hasCategory(name)){
+                        g.unlinkCategory(name);
+                    }
+                }
+                break;
+            } else if(name.isEmpty()){
+                throw new IllegalArgumentException("Category name must have at least 1 character");
+            }
+        }
     }
 
     public void addCategoryToGame(String title, String name) throws IllegalArgumentException{ // throws exception if either parameter is null or empty
