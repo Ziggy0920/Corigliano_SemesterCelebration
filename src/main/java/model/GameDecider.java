@@ -18,6 +18,41 @@ public class GameDecider {
             while((ch = input.read()) != 1){
                 items.append(ch);
             }
+            int i = 0;
+            int i2;
+            while(i < items.length()){
+                switch(items.charAt(i)){
+                    case '#':
+                        i2 = i + 1;
+                        i = items.indexOf(">", i2);
+                        if(i < 0){
+                            i = items.indexOf("<", i2);
+                        }
+                        categories.add(new Category(items.substring(i2, i)));
+                        if(items.charAt(i) == '>'){
+                            categories.get(categories.size() - 1).togglePriority();
+                        }
+                        i = items.indexOf("\n", i) + 1;
+                    case '@':
+                        i2 = i + 1;
+                        i = items.indexOf(">", i2);
+                        if (i < 0){
+                            i = items.indexOf("<", i2);
+                        }
+                        games.add(new Game(items.substring(i2, i)));
+                        if(items.charAt(i) == '>'){
+                            games.get(games.size() - 1).togglePriority();
+                        }
+                        i = items.indexOf("\n", i) + 1;
+                    case '&':
+                        i2 = i + 1;
+                        i = items.indexOf("\n", i2);
+                        games.get(games.size() - 1).linkCategory(items.substring(i2, i));
+                        i++;
+                    default:
+                        i++;
+                }
+            }
         } catch(IOException e){
             System.out.println(e.getMessage());
             throw new IOException("itemData.txt read failure on readItemData()");
@@ -28,11 +63,14 @@ public class GameDecider {
     public void writeItemData() throws IOException{
         StringBuilder items = new StringBuilder();
         try(FileOutputStream output = new FileOutputStream("itemData.txt")){
+            for(Category c : categories){
+                items.append("#" + c.toString() + "\n");
+            }
             for(Game g : games){
                 items.append("@" + g.toString() + "\n");
                 for(Category c : categories){
                     if(g.hasCategory(c.getCategoryName())){
-                        items.append("#" + c.toString() + "\n");
+                        items.append("&" + c.getCategoryName() + "\n");
                     }
                 }
             }

@@ -61,9 +61,9 @@ public class Game {
     public String toString(){
         StringBuilder sb = new StringBuilder(getGameTitle());
         if(checkPriority()){
-            sb.append("!");
+            sb.append(">");
         } else{
-            sb.append(".");
+            sb.append("<");
         }
         return sb.toString();
     }
