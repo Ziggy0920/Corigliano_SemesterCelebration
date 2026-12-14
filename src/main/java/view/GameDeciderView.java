@@ -50,6 +50,7 @@ public class GameDeciderView extends JFrame{
         // goToEditor();
         // goToSeeList();
         // goToDecide;
+        // goToError();
     }
 
     // JTextField input getters for controller
@@ -121,6 +122,14 @@ public class GameDeciderView extends JFrame{
         add(yesButton);
         add(noButton);
         setSize(800, 150);
+        setVisible(true);
+    }
+    public void goToError(String message){
+        getContentPane().removeAll();
+        getContentPane().add(new JPanel());
+        setVisible(false);
+        add(errorMessageText);
+        setSize(200, 200);
         setVisible(true);
     }
 
