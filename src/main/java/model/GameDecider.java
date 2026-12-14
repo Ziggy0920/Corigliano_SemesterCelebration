@@ -5,6 +5,7 @@ package model;
 import java.util.ArrayList;
 import java.io.IOException;
 import java.io.FileInputStream;
+import java.io.FileOutputStream;
 
 public class GameDecider {
     ArrayList<Game> games = new ArrayList<Game>();
@@ -24,8 +25,23 @@ public class GameDecider {
         return items.toString();
     }
 
-    public void writeItemData() throws IOException{ //TODO: find if this exception is right
-        //FIXME: use this to write the formatted data to itemData.txt using JSON
+    public void writeItemData() throws IOException{
+        StringBuilder items = new StringBuilder();
+        try(FileOutputStream output = new FileOutputStream("itemData.txt")){
+            for(Game g : games){
+                items.append("@" + g.toString() + "\n");
+                for(Category c : categories){
+                    if(g.hasCategory(c.getCategoryName())){
+                        items.append("#" + c.toString() + "\n");
+                    }
+                }
+            }
+            output.write(items.toString().getBytes());
+        } catch(IOException e){
+            System.out.println(e.getMessage());
+            e.printStackTrace();
+            throw new IOException("itemData.txt read failure on writeItemData()");
+        }
     }
 
     public void addGame(String title) throws IllegalArgumentException{ // throws exception if parameter is null or empty

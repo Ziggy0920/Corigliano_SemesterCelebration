@@ -31,11 +31,11 @@ public class Category {
     }
     // toString
     public String toString(){
-        StringBuilder sb = new StringBuilder(getCategoryName() + " : ");
+        StringBuilder sb = new StringBuilder(getCategoryName());
         if(checkPriority()){
-            sb.append("Has Priority");
+            sb.append("!");
         } else{
-            sb.append("No Priority");
+            sb.append(".");
         }
         return sb.toString();
     }

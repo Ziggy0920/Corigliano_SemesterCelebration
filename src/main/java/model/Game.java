@@ -37,6 +37,15 @@ public class Game {
         return categories;
     }
 
+    public boolean hasCategory(String name){
+        for(String c : categories){
+            if(name.equals(c)){
+                return true;
+            }
+        }
+        return false;
+    }
+
     public void linkCategory(String name) {
         if(!this.categories.contains(name)){
             this.categories.add(name);
@@ -50,11 +59,11 @@ public class Game {
     }
     // toString
     public String toString(){
-        StringBuilder sb = new StringBuilder(getGameTitle() + " : ");
+        StringBuilder sb = new StringBuilder(getGameTitle());
         if(checkPriority()){
-            sb.append("Has Priority");
+            sb.append("!");
         } else{
-            sb.append("No Priority");
+            sb.append(".");
         }
         return sb.toString();
     }
