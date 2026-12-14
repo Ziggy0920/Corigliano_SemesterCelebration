@@ -86,7 +86,7 @@ public class GameDeciderController {
         @Override
         public void actionPerformed(ActionEvent e){
             view.goToDecide();
-            model.curateSuggestions();
+            model.curateSuggestions(true);
             if(model.hasSuggestion()){
                 if(model.hasCategorySuggestion()){
                     view.giveCategorySuggestion(model.suggestNext());

@@ -11,6 +11,8 @@ public class GameDecider {
     ArrayList<Game> games = new ArrayList<Game>();
     ArrayList<Category> categories = new ArrayList<Category>();
     ArrayList<String> suggestions = new ArrayList<String>();
+    ArrayList<String> acceptedCategories = new ArrayList<String>();
+    ArrayList<String> acceptedGames = new ArrayList<String>();
     boolean hasCategorySuggestion;
     int suggestIdx;
 
@@ -161,15 +163,50 @@ public class GameDecider {
         //FIXME: toggle priorities in Game with title and Category with name, as the function comment states
     }
 
-    public void curateSuggestions(){
-
+    public void curateSuggestions(boolean categoryFill){
+        suggestIdx = 0;
+        if(categoryFill){
+            hasCategorySuggestion = true;
+            for(Category c : categories){
+                if(!c.checkPriority()){
+                    suggestions.add(c.getCategoryName());
+                }
+            }
+        } else{
+            hasCategorySuggestion = false;
+            for(Game g : games){
+                boolean addGame = true;
+                for(String c : acceptedCategories){
+                    if(!g.hasCategory(c)){
+                        if(g.checkPriority()){
+                            break;
+                        } else{
+                            if(categories.contains(new Category(c, true))){
+                                break;
+                            } else{
+                                addGame = false;
+                            }
+                        }
+                    }
+                }
+                if(addGame){
+                    suggestions.add(g.getGameTitle());
+                }
+            }
+        }
     }
 
     public String accept(){
+        if(suggestions.isEmpty() && hasCategorySuggestion){
+            curateSuggestions(false);
+        }
         //FIXME: make this accept the next thing in the ready list of things to suggest
     }
 
     public void reject(){
+        if(suggestions.isEmpty() && hasCategorySuggestion){
+            curateSuggestions(false);
+        }
         //FIXME: make this reject the next thing in the ready list of things to suggest
     }
 

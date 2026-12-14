@@ -15,6 +15,10 @@ public class Game {
         setGameTitle(title);
         this.hasPriority = false;
     }
+    public Game(String title, boolean priority){
+        setGameTitle(title);
+        this.hasPriority = priority;
+    }
 
     //getters/setters
     public String getGameTitle() {

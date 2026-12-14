@@ -12,6 +12,10 @@ public class Category {
         setCategoryName(name);
         this.hasPriority = false;
     }
+    public Category(String name, boolean priority){
+        setCategoryName(name);
+        this.hasPriority = priority;
+    }
 
     //getters/setters
     public String getCategoryName() {
