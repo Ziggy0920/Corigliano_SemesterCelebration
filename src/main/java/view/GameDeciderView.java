@@ -105,12 +105,13 @@ public class GameDeciderView extends JFrame{
         setSize(500, 300);
         setVisible(true);
     }
-    public void goToSeeList(){
+    public void goToSeeList(String list){
         getContentPane().removeAll();
         getContentPane().add(new JPanel());
         setVisible(false);
         add(itemListText);
         add(returnToEditorButton);
+        itemListText.setText(list);
         setSize(500, 800);
         setVisible(true);
     }

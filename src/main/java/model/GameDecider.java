@@ -11,8 +11,9 @@ public class GameDecider {
     ArrayList<Game> games = new ArrayList<Game>();
     ArrayList<Category> categories = new ArrayList<Category>();
 
-    public void readItemData() throws IOException {
+    public String readItemData() throws IOException {
         //FIXME: use this to read the data from itemData.txt
+        return "";
     }
 
     public void writeItemData() throws IOException{ //TODO: find if this exception is right
@@ -55,11 +56,19 @@ public class GameDecider {
         //FIXME: make this reject the next thing in the ready list of things to suggest
     }
 
-    public ArrayList<String> getItems(){
-        ArrayList<String> items = new ArrayList<String>();
-        //FIXME: add each toString of each Game and Category to one item in items
-        //  If none are able to be added, add one line that says something about how there are no items
-        //  Sort them all alphabetically before returning
-        return items;
+    public String getItems() throws IOException{
+        StringBuilder items = new StringBuilder();
+        try{
+            String raw = readItemData();
+            if(raw.isEmpty()){
+                items.append("No items currently saved");
+            } else{
+                // FIXME: write the formatting here
+            }
+        } catch(IOException e){
+            System.out.println(e.getMessage());
+            throw new IOException("Text file read failed on getItems()");
+        }
+        return items.toString();
     }
 }

@@ -121,11 +121,11 @@ public class GameDeciderController {
         public void actionPerformed(ActionEvent e){
             try {
                 model.writeItemData();
+                view.goToSeeList(model.getItems());
             } catch(IOException ex){
                 System.out.println(ex.getMessage());
                 view.goToError("Error writing formatted data to text file: " + ex.getMessage());
             }
-            view.goToSeeList();
         }
     }
     public class AddGameListener implements ActionListener{
