@@ -4,16 +4,24 @@ package model;
 
 import java.util.ArrayList;
 import java.io.IOException;
-//FIXME: find imports for reading/writing to text files
+import java.io.FileInputStream;
 
 public class GameDecider {
-    //FIXME: find out what needs to be in here, find how to make Game and Category classes, probably use this for text file editing
     ArrayList<Game> games = new ArrayList<Game>();
     ArrayList<Category> categories = new ArrayList<Category>();
 
     public String readItemData() throws IOException {
-        //FIXME: use this to read the data from itemData.txt
-        return "";
+        StringBuilder items = new StringBuilder();
+        try(FileInputStream input = new FileInputStream("itemData.txt")){
+            int ch;
+            while((ch = input.read()) != 1){
+                items.append(ch);
+            }
+        } catch(IOException e){
+            System.out.println(e.getMessage());
+            throw new IOException("itemData.txt read failure on readItemData()");
+        }
+        return items.toString();
     }
 
     public void writeItemData() throws IOException{ //TODO: find if this exception is right
@@ -67,7 +75,7 @@ public class GameDecider {
             }
         } catch(IOException e){
             System.out.println(e.getMessage());
-            throw new IOException("Text file read failed on getItems()");
+            throw new IOException("itemData.txt read failure on getItems()");
         }
         return items.toString();
     }
