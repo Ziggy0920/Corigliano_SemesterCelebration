@@ -43,13 +43,8 @@ public class GameDeciderView extends JFrame{
         setTitle("Game Decision Maker");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new FlowLayout());
-
         // Add menu GUI (starting screen)
         goToMenu();
-        // goToEditor();
-        // goToSeeList();
-        // goToDecide;
-        // goToError();
     }
 
     // JTextField input getters for controller
@@ -70,6 +65,7 @@ public class GameDeciderView extends JFrame{
     public void touchGrass(){
         remove(yesButton);
         remove(noButton);
+        add(returnToMenuButton);
         suggestionText.setText("It appears you are not in the mood to play a game right now. Try touching some grass!");
     }
     // screen changing
@@ -136,6 +132,7 @@ public class GameDeciderView extends JFrame{
         getContentPane().add(new JPanel());
         setVisible(false);
         add(errorMessageText);
+        add(returnToMenuButton);
         setSize(200, 200);
         setVisible(true);
     }
