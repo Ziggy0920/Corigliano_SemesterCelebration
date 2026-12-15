@@ -63,6 +63,10 @@ public class GameDeciderView extends JFrame{
     public void giveGameSuggestion(String suggestion){
         suggestionText.setText("Do you want to play " + suggestion + "?");
     }
+    public void noGames(){
+        touchGrass();
+        suggestionText.setText("There are no games to suggest. Try adding some!");
+    }
     public void touchGrass(){
         remove(yesButton);
         remove(noButton);

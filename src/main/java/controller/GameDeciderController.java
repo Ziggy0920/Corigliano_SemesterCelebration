@@ -92,7 +92,7 @@ public class GameDeciderController {
                     view.giveGameSuggestion(model.suggestNext());
                 }
             } else{
-                view.touchGrass();
+                view.noGames();
             }
         }
     }
