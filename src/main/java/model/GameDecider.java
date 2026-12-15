@@ -99,7 +99,8 @@ public class GameDecider {
     }
 
     public String suggestNext(){
-        return suggestions.get(suggestIdx);
+        suggestIdx++;
+        return suggestions.get(suggestIdx - 1);
     }
 
     public void addGame(String title) throws IllegalArgumentException{ // throws exception if parameter is null or empty
@@ -200,14 +201,21 @@ public class GameDecider {
         if(suggestions.isEmpty() && hasCategorySuggestion){
             curateSuggestions(false);
         }
-        //FIXME: make this accept the next thing in the ready list of things to suggest
+        if(hasCategorySuggestion){
+            acceptedCategories.add(suggestions.get(suggestIdx));
+        } else{
+            return suggestions.get(suggestIdx);
+        }
+        return "";
     }
 
     public void reject(){
         if(suggestions.isEmpty() && hasCategorySuggestion){
             curateSuggestions(false);
         }
-        //FIXME: make this reject the next thing in the ready list of things to suggest
+        suggestions.remove(suggestIdx);
+        suggestIdx--;
+
     }
 
     public String getItems() throws IOException{
