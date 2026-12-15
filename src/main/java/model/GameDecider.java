@@ -2,6 +2,7 @@
 
 package model;
 
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.io.IOException;
 import java.io.FileInputStream;
@@ -141,11 +142,74 @@ public class GameDecider {
     }
 
     public void addCategoryToGame(String title, String name) throws IllegalArgumentException{ // throws exception if either parameter is null or empty
-        //FIXME: add Category with name to arraylist in Game with title
+        if(title.isEmpty() || name.isEmpty()){
+            throw new IllegalArgumentException("Both game title and category name must have at least 1 character");
+        }
+        boolean hasGame = false;
+        boolean hasCategory = false;
+        for(Game g : games){
+            if(g.getGameTitle().equalsIgnoreCase(title)){
+                hasGame = true;
+            }
+        }
+        if(!hasGame){
+            throw new IllegalArgumentException("Game with title " + title + " does not exist");
+        }
+        for(Category c : categories){
+            if(c.getCategoryName().equalsIgnoreCase(name)){
+                hasCategory = true;
+            }
+        }
+        if(!hasCategory){
+            throw new IllegalArgumentException("Category with name " + name + "does not exist");
+        }
+
+        for(Game g : games){
+            if(g.getGameTitle().equalsIgnoreCase(title)){
+                g.linkCategory(name);
+                break;
+            }
+        }
     }
 
     public void removeCategoryFromGame(String title, String name) throws IllegalArgumentException{ // throws exception if either parameter is null or empty
-        //FIXME: remove Category with name from arraylist in Game with title
+        if(title.isEmpty() || name.isEmpty()){
+            throw new IllegalArgumentException("Both game title and category name must have at least 1 character");
+        }
+        boolean hasGame = false;
+        boolean hasCategory = false;
+        for(Game g : games){
+            if(g.getGameTitle().equalsIgnoreCase(title)){
+                hasGame = true;
+            }
+        }
+        if(!hasGame){
+            throw new IllegalArgumentException("Game with title " + title + " does not exist");
+        }
+        for(Category c : categories){
+            if(c.getCategoryName().equalsIgnoreCase(name)){
+                hasCategory = true;
+            }
+        }
+        if(!hasCategory){
+            throw new IllegalArgumentException("Category with name " + name + " does not exist");
+        }
+        hasCategory = false;
+        for(Game g : games){
+            if(g.hasCategory(name)){
+                hasCategory = true;
+            }
+        }
+        if(!hasCategory){
+            throw new IllegalArgumentException("Game with title " + title + " is not linked to category with name " + name);
+        }
+
+        for(Game g : games){
+            if(g.getGameTitle().equalsIgnoreCase(title)){
+                g.unlinkCategory(name);
+                break;
+            }
+        }
     }
 
     public void curateSuggestions(boolean categoryFill){
@@ -193,7 +257,6 @@ public class GameDecider {
         }
         suggestions.remove(suggestIdx);
         suggestIdx--;
-
     }
 
     public String getItems() throws IOException{
