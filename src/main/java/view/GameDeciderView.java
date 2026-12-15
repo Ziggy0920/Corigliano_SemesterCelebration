@@ -63,10 +63,14 @@ public class GameDeciderView extends JFrame{
         suggestionText.setText("There are no games to suggest. Try adding some!");
     }
     public void touchGrass(){
-        remove(yesButton);
-        remove(noButton);
+        getContentPane().removeAll();
+        getContentPane().add(new JPanel());
+        setVisible(false);
+        add(suggestionText);
         add(returnToMenuButton);
         suggestionText.setText("It appears you are not in the mood to play a game right now. Try touching some grass!");
+        setSize(525, 125);
+        setVisible(true);
     }
     // screen changing
     public void goToMenu(){
@@ -98,7 +102,6 @@ public class GameDeciderView extends JFrame{
         add(removeCategoryButton);
         add(addCategoryToGameButton);
         add(removeCategoryFromGameButton);
-        add(errorMessageText);
         setSize(500, 300);
         setVisible(true);
     }
@@ -123,9 +126,14 @@ public class GameDeciderView extends JFrame{
         setVisible(true);
     }
     public void goToAccept(String title){
-        remove(yesButton);
-        remove(noButton);
-        suggestionText.setText("You have chosen " + title + "!");
+        getContentPane().removeAll();
+        getContentPane().add(new JPanel());
+        setVisible(false);
+        add(suggestionText);
+        add(returnToMenuButton);
+        suggestionText.setText("You have chosen " + title + "! You may go play now");
+        setSize(800, 150);
+        setVisible(true);
     }
     public void goToError(String message){
         getContentPane().removeAll();
@@ -133,7 +141,8 @@ public class GameDeciderView extends JFrame{
         setVisible(false);
         add(errorMessageText);
         add(returnToMenuButton);
-        setSize(200, 200);
+        errorMessageText.setText(message);
+        setSize(1000, 100);
         setVisible(true);
     }
 

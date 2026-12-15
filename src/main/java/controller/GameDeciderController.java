@@ -292,7 +292,8 @@ public class GameDeciderController {
                         view.giveGameSuggestion(model.suggestNext());
                     }
                 } else{
-                    view.touchGrass();
+                    model.curateSuggestions(false);
+                    view.giveGameSuggestion(model.suggestNext());
                 }
             } else{
                 view.goToAccept(model.accept());
@@ -317,6 +318,9 @@ public class GameDeciderController {
                 } else{
                     view.giveGameSuggestion(model.suggestNext());
                 }
+            } else if(model.hasCategorySuggestion()){
+                model.curateSuggestions(false);
+                view.giveGameSuggestion(model.suggestNext());
             } else{
                 view.touchGrass();
             }

@@ -7,7 +7,7 @@ import java.util.ArrayList;
 public class Game {
     //fields
     private String gameTitle;
-    private ArrayList<String> categories;
+    private ArrayList<String> categories = new ArrayList<String>();
 
     //constructor
     public Game(String title){
@@ -28,12 +28,22 @@ public class Game {
     }
 
     public boolean hasCategory(String name){
+        if(categories.isEmpty()){
+            return false;
+        }
         for(String c : categories){
             if(name.equals(c)){
                 return true;
             }
         }
         return false;
+    }
+
+    public boolean isLinked(){
+        if(categories.isEmpty()){
+            return false;
+        }
+        return true;
     }
 
     public void linkCategory(String name) {

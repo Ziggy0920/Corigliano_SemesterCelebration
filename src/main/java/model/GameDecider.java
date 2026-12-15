@@ -13,38 +13,48 @@ public class GameDecider {
     ArrayList<Category> categories = new ArrayList<Category>();
     ArrayList<String> suggestions = new ArrayList<String>();
     ArrayList<String> acceptedCategories = new ArrayList<String>();
-    ArrayList<String> acceptedGames = new ArrayList<String>();
     boolean hasCategorySuggestion;
-    int suggestIdx;
+
+    public GameDecider(){
+        try {
+            readItemData();
+        } catch(IOException e){
+            System.out.println(e.getMessage());
+        }
+    }
 
     public String readItemData() throws IOException {
+        games = new ArrayList<Game>();
+        categories = new ArrayList<Category>();
         StringBuilder items = new StringBuilder();
         try(FileInputStream input = new FileInputStream("itemData.txt")){
             int ch;
-            while((ch = input.read()) != 1){
-                items.append(ch);
+            while((ch = input.read()) != -1){
+                items.append((char)ch);
             }
             int i = 0;
             int i2;
-            while(i < items.length()){
-                switch(items.charAt(i)){
+            while (i < items.length()) {
+                switch (items.charAt(i)) {
                     case '#':
                         i2 = i + 1;
                         i = items.indexOf("\n", i2);
                         categories.add(new Category(items.substring(i2, i)));
                         i++;
+                        break;
                     case '@':
                         i2 = i + 1;
                         i = items.indexOf("\n", i2);
                         games.add(new Game(items.substring(i2, i)));
                         i++;
+                        break;
                     case '&':
                         i2 = i + 1;
                         i = items.indexOf("\n", i2);
-                        games.get(games.size() - 1).linkCategory(items.substring(i2, i));
+                        games.getLast().linkCategory(items.substring(i2, i));
                         i++;
-                    default:
-                        i++;
+                        break;
+                    default: i++;
                 }
             }
         } catch(IOException e){
@@ -58,10 +68,10 @@ public class GameDecider {
         StringBuilder items = new StringBuilder();
         try(FileOutputStream output = new FileOutputStream("itemData.txt")){
             for(Category c : categories){
-                items.append("#" + c.toString() + "\n");
+                items.append("#" + c.getCategoryName() + "\n");
             }
             for(Game g : games){
-                items.append("@" + g.toString() + "\n");
+                items.append("@" + g.getGameTitle() + "\n");
                 for(Category c : categories){
                     if(g.hasCategory(c.getCategoryName())){
                         items.append("&" + c.getCategoryName() + "\n");
@@ -88,44 +98,56 @@ public class GameDecider {
     }
 
     public String suggestNext(){
-        suggestIdx++;
-        return suggestions.get(suggestIdx - 1);
+        return suggestions.getFirst();
     }
 
     public void addGame(String title) throws IllegalArgumentException{ // throws exception if parameter is null or empty
-        for(Game g : games){
-            if(g.getGameTitle().equalsIgnoreCase(title)){ // if the game already exists in the itemData
-                throw new IllegalArgumentException("Game " + title + "already exists");
-            } else if(title.isEmpty()){
-                throw new IllegalArgumentException("Game title must have at least 1 character");
+        if(games.isEmpty()){
+            games.add(new Game(title));
+        } else {
+            for (Game g : games) {
+                if (g.getGameTitle().equalsIgnoreCase(title)) { // if the game already exists in the itemData
+                    throw new IllegalArgumentException("Game " + title + " already exists");
+                } else if (title.isEmpty()) {
+                    throw new IllegalArgumentException("Game title must have at least 1 character");
+                }
             }
             games.add(new Game(title));
         }
+
     }
 
     public void addCategory(String name) throws IllegalArgumentException{ // throws exception if parameter is null or empty
-        for(Category c : categories){
-            if(c.getCategoryName().equalsIgnoreCase(name)){
-                throw new IllegalArgumentException("Category " + name + " already exists");
-            } else if(name.isEmpty()){
-                throw new IllegalArgumentException("Category name must have at least 1 character");
+        if(categories.isEmpty()){
+            categories.add(new Category(name));
+        } else {
+            for (Category c : categories) {
+                if (c.getCategoryName().equalsIgnoreCase(name)) {
+                    throw new IllegalArgumentException("Category " + name + " already exists");
+                } else if (name.isEmpty()) {
+                    throw new IllegalArgumentException("Category name must have at least 1 character");
+                }
             }
             categories.add(new Category(name));
         }
     }
 
     public void removeGame(String title) throws IllegalArgumentException{ // throws exception if parameter is null or empty
+        if(title.isEmpty()){
+            throw new IllegalArgumentException("Game title must have at least 1 character");
+        }
         for(int i = 0; i < games.size(); i++){
             if(games.get(i).getGameTitle().equalsIgnoreCase(title)){
                 games.remove(i);
                 break;
-            } else if(title.isEmpty()){
-                throw new IllegalArgumentException("Game title must have at least 1 character");
             }
         }
     }
 
     public void removeCategory(String name) throws IllegalArgumentException{ // throws exception if parameter is null or empty
+        if(name.isEmpty()){
+            throw new IllegalArgumentException("Category name must have at least 1 character");
+        }
         for(int i = 0; i < categories.size(); i++){
             if(categories.get(i).getCategoryName().equalsIgnoreCase(name)){
                 categories.remove(i);
@@ -135,8 +157,6 @@ public class GameDecider {
                     }
                 }
                 break;
-            } else if(name.isEmpty()){
-                throw new IllegalArgumentException("Category name must have at least 1 character");
             }
         }
     }
@@ -213,8 +233,9 @@ public class GameDecider {
     }
 
     public void curateSuggestions(boolean categoryFill){
-        suggestIdx = 0;
-        if(categoryFill){
+        suggestions = new ArrayList<String>();
+        if(categoryFill && !categories.isEmpty()){
+            acceptedCategories = new ArrayList<String>();
             hasCategorySuggestion = true;
             for(Category c : categories){
                 suggestions.add(c.getCategoryName());
@@ -222,17 +243,18 @@ public class GameDecider {
         } else{
             hasCategorySuggestion = false;
             for(Game g : games){
-                boolean addGame = true;
-                for(String c : acceptedCategories){
-                    if(!g.hasCategory(c)){
-                        if(categories.contains(new Category(c))){
+                boolean validGame = false;
+                if(!g.isLinked()){
+                    validGame = true;
+                } else {
+                    for (String c : acceptedCategories){
+                        if (g.hasCategory(c)) {
+                            validGame = true;
                             break;
-                        } else{
-                            addGame = false;
                         }
                     }
                 }
-                if(addGame){
+                if(validGame){
                     suggestions.add(g.getGameTitle());
                 }
             }
@@ -240,23 +262,17 @@ public class GameDecider {
     }
 
     public String accept(){
-        if(suggestions.isEmpty() && hasCategorySuggestion){
-            curateSuggestions(false);
-        }
         if(hasCategorySuggestion){
-            acceptedCategories.add(suggestions.get(suggestIdx));
+            acceptedCategories.add(suggestions.getFirst());
+            suggestions.removeFirst();
         } else{
-            return suggestions.get(suggestIdx);
+            return suggestions.getFirst();
         }
         return "";
     }
 
     public void reject(){
-        if(suggestions.isEmpty() && hasCategorySuggestion){
-            curateSuggestions(false);
-        }
-        suggestions.remove(suggestIdx);
-        suggestIdx--;
+        suggestions.removeFirst();
     }
 
     public String getItems() throws IOException{
@@ -272,7 +288,7 @@ public class GameDecider {
                 while(raw.charAt(i) != '@'){
                     i2 = i + 1;
                     i = raw.indexOf("\n", i2);
-                    items.append(raw.substring(i2, i) + "<br>");
+                    items.append("_" + raw.substring(i2, i) + "<br>");
                     i++;
                 }
                 items.append("Games:<br>");
@@ -280,12 +296,13 @@ public class GameDecider {
                     i2 = i + 1;
                     if(raw.charAt(i) == '&'){
                         items.append("- ");
+                    } else if(raw.charAt(i) == '@'){
+                        items.append("*");
                     }
                     i = raw.indexOf("\n", i2);
                     items.append(raw.substring(i2, i) + "<br>");
                     i++;
                 }
-                items.delete(items.length() - 5, items.length());
                 items.append("</html>");
             }
             return items.toString();
