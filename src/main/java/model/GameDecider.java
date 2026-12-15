@@ -32,12 +32,12 @@ public class GameDecider {
                         i2 = i + 1;
                         i = items.indexOf("\n", i2);
                         categories.add(new Category(items.substring(i2, i)));
-                        i = items.indexOf("\n", i) + 1;
+                        i++;
                     case '@':
                         i2 = i + 1;
                         i = items.indexOf("\n", i2);
                         games.add(new Game(items.substring(i2, i)));
-                        i = items.indexOf("\n", i) + 1;
+                        i++;
                     case '&':
                         i2 = i + 1;
                         i = items.indexOf("\n", i2);
@@ -266,14 +266,32 @@ public class GameDecider {
             if(raw.isEmpty()){
                 items.append("No items currently saved");
             } else{
-                for(Category c : categories){
-                    //TODO continue format here
+                items.append("<html>Categories:<br>");
+                int i = 0;
+                int i2;
+                while(raw.charAt(i) != '@'){
+                    i2 = i + 1;
+                    i = raw.indexOf("\n", i2);
+                    items.append(raw.substring(i2, i) + "<br>");
+                    i++;
                 }
+                items.append("Games:<br>");
+                while(i < raw.length()){
+                    i2 = i + 1;
+                    if(raw.charAt(i) == '&'){
+                        items.append("- ");
+                    }
+                    i = raw.indexOf("\n", i2);
+                    items.append(raw.substring(i2, i) + "<br>");
+                    i++;
+                }
+                items.delete(items.length() - 5, items.length());
+                items.append("</html>");
             }
+            return items.toString();
         } catch(IOException e){
             System.out.println(e.getMessage());
             throw new IOException("itemData.txt read failure on getItems()");
         }
-        return items.toString();
     }
 }
