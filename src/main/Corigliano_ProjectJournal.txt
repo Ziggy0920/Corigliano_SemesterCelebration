@@ -21,6 +21,20 @@ Init setups completed. Current schedule for project completion is as follows:
   I got caught up in other things so I could not do my original plan. I will likely have to submit this on Monday.
 
   12/14/2026
-  I am going to be working on this all day today, it is the last day I can turn it in but I am confident I can finish it by EOD.
+  I am going to be working on this all day today, it is the last day I can turn it in, but I am confident I can finish it by EOD.
 
-  It's now 6:02 PM and it's starting to get a little frustrating. I think I am going to have to remove the entire priority functionality because it is too much of a hassle to keep, and it is not as necessary as to keep it and work around it. At this point I am just trying to finish this, hoping a get at least a B in the class.
+  It's now 6:02 PM, and it's starting to get a little frustrating. I think I am going to have to remove the entire priority functionality because it is too much of a hassle to keep, and it is not as necessary as to keep it and work around it. At this point I am just trying to finish this, hoping a get at least a B in the class.
+
+  It's pretty late in the night now. I have been fixing bugs for hours. I apologize for the big commits (especially the one called big fixes) and the lack of tests. The only way I could get this in on time was to not do the test programs. And by "on time" I mean build a working program and still be able to stay focused at school tomorrow. This was my first time in a DMACC class, which makes it the worst time for my mental health to take a dip. Thankfully it has started going back up, which is why I was able to think of an original idea and actually submit a functioning program.
+
+  I'm willing to take the point decrease for not having tests, I just hope to have a good enough grade.
+
+  REFLECTION QUESTIONS:
+  1. My main class is located in driver/GameDeciderDriver.
+  2. My project is in working order.
+  3. I added many ArrayLists because there were a lot of cases where I had to have a flexible list, because I wanted the limit of the data to be up to the user. Some people have very small game libraries, and some people have absolutely huge ones. I added object classes for each Game and Category the user adds. I thought it was necessary because it made it easier to read which categories were linked to which games. It also made it easier to edit that list of linked categories. The Category class technically isn't necessary, but it exists because it originally had the purpose of easily showing if it had a priority status or not. The priority functionality ended up being scrapped because it was too much of a hassle to code into every part it needed, and it just ended up being too much work for little reward.
+  4. The data file is located in resources/itemData.txt. It is used to store and get the data for the games and categories and links between them. It has a custom kind of format to tell the program where to add and link the required items. I thought to use a text file instead of just having the ArrayLists because (in a real use case) it would be easier for the user if their data was saved in the program, rather than entering it all in every single time.
+  5. Since the testing is 10 points, I assume the best I can hope for is 50/60, but I hope I somehow get more. But I still pray for a 50. I feel it is worth the full 60. I know that it likely isn't going to get it, but it did take a lot of work, I am proud of it. I've never built anything in Java outside the console, especially not like this, so it was definitely very difficult.
+  6. I don't know what qualifies as extra credit, so I probably didn't get anything for it.
+  7. I liked the challenge of this new scope of Java, and I like the effort that went into it (even if it was exhausting at times). I always have a problem with deadlines. I know it's a thing that can't just disappear, but being able to do something on my own time has always helped me go faster and be less stressed and/or frantic, unless I take a mental dip.
+  8. I loved this class, I love Java, I don't have too much of an issue with any of the class. I was confused at the beginning, because I wasn't used to it. As I've been in it longer, I've gotten better with understanding how the class functions.
