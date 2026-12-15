@@ -29,7 +29,6 @@ public class GameDeciderView extends JFrame{
     private JButton removeCategoryButton = new JButton("Remove Category");
     private JButton addCategoryToGameButton = new JButton("Add Category to Game");
     private JButton removeCategoryFromGameButton = new JButton("Remove Category from Game");
-    private JButton togglePriorityButton = new JButton("Toggle Game/Category priority");
     private JLabel errorMessageText = new JLabel(); // will be set to an error message when an invalid input is given
     // "See List" GUI
     private JLabel itemListText = new JLabel(); // will be set to the list of items
@@ -99,7 +98,6 @@ public class GameDeciderView extends JFrame{
         add(removeCategoryButton);
         add(addCategoryToGameButton);
         add(removeCategoryFromGameButton);
-        add(togglePriorityButton);
         add(errorMessageText);
         setSize(500, 300);
         setVisible(true);
@@ -170,9 +168,6 @@ public class GameDeciderView extends JFrame{
     }
     public void addRemoveCategoryFromGameListener(ActionListener listener){
         removeCategoryFromGameButton.addActionListener(listener);
-    }
-    public void addTogglePriorityListener(ActionListener listener){
-        togglePriorityButton.addActionListener(listener);
     }
     // see list
     public void addReturnToEditorListener(ActionListener listener){

@@ -32,7 +32,6 @@ public class GameDeciderController {
         RemoveCategoryListener removeCategoryListener = new RemoveCategoryListener(model, view);
         AddCategoryToGameListener addCategoryToGameListener = new AddCategoryToGameListener(model, view);
         RemoveCategoryFromGameListener removeCategoryFromGameListener = new RemoveCategoryFromGameListener(model, view);
-        TogglePriorityListener togglePriorityListener = new TogglePriorityListener(model, view);
         ReturnToEditorListener returnToEditorListener = new ReturnToEditorListener(model, view);
         YesListener yesListener = new YesListener(model, view);
         NoListener noListener = new NoListener(model, view);
@@ -47,7 +46,6 @@ public class GameDeciderController {
         view.addRemoveCategoryListener(removeCategoryListener);
         view.addAddCategoryToGameListener(addCategoryToGameListener);
         view.addRemoveCategoryFromGameListener(removeCategoryFromGameListener);
-        view.addTogglePriorityListener(togglePriorityListener);
         view.addReturnToEditorListener(returnToEditorListener);
         view.addYesListener(yesListener);
         view.addNoListener(noListener);
@@ -252,20 +250,6 @@ public class GameDeciderController {
                 System.out.println(ex.getMessage());
                 view.goToError("Could not remove category from game: " + ex.getMessage());
             }
-        }
-    }
-    public class TogglePriorityListener implements ActionListener{
-        private GameDecider model;
-        private GameDeciderView view;
-
-        public TogglePriorityListener(GameDecider model, GameDeciderView view){
-            this.model = model;
-            this.view = view;
-        }
-
-        @Override
-        public void actionPerformed(ActionEvent e){
-            model.togglePriority(view.getGameTextboxInput(), view.getCategoryTextboxInput());
         }
     }
     public class ReturnToEditorListener implements ActionListener{

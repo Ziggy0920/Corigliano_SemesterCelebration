@@ -29,25 +29,13 @@ public class GameDecider {
                 switch(items.charAt(i)){
                     case '#':
                         i2 = i + 1;
-                        i = items.indexOf(">", i2);
-                        if(i < 0){
-                            i = items.indexOf("<", i2);
-                        }
+                        i = items.indexOf("\n", i2);
                         categories.add(new Category(items.substring(i2, i)));
-                        if(items.charAt(i) == '>'){
-                            categories.get(categories.size() - 1).togglePriority();
-                        }
                         i = items.indexOf("\n", i) + 1;
                     case '@':
                         i2 = i + 1;
-                        i = items.indexOf(">", i2);
-                        if (i < 0){
-                            i = items.indexOf("<", i2);
-                        }
+                        i = items.indexOf("\n", i2);
                         games.add(new Game(items.substring(i2, i)));
-                        if(items.charAt(i) == '>'){
-                            games.get(games.size() - 1).togglePriority();
-                        }
                         i = items.indexOf("\n", i) + 1;
                     case '&':
                         i2 = i + 1;
@@ -160,18 +148,12 @@ public class GameDecider {
         //FIXME: remove Category with name from arraylist in Game with title
     }
 
-    public void togglePriority(String title, String name){ // does not throw an exception, if a parameter is empty, it will ignore it, an exception will only occur if a parameter is null
-        //FIXME: toggle priorities in Game with title and Category with name, as the function comment states
-    }
-
     public void curateSuggestions(boolean categoryFill){
         suggestIdx = 0;
         if(categoryFill){
             hasCategorySuggestion = true;
             for(Category c : categories){
-                if(!c.checkPriority()){
-                    suggestions.add(c.getCategoryName());
-                }
+                suggestions.add(c.getCategoryName());
             }
         } else{
             hasCategorySuggestion = false;
@@ -179,14 +161,10 @@ public class GameDecider {
                 boolean addGame = true;
                 for(String c : acceptedCategories){
                     if(!g.hasCategory(c)){
-                        if(g.checkPriority()){
+                        if(categories.contains(new Category(c))){
                             break;
                         } else{
-                            if(categories.contains(new Category(c, true))){
-                                break;
-                            } else{
-                                addGame = false;
-                            }
+                            addGame = false;
                         }
                     }
                 }
